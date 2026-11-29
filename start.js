@@ -110,6 +110,11 @@ try {
 } catch (error) {
   console.warn('Nie udało się odczytać ustawienia propozycji instalacji.', error);
 }
+if (!window.sessionTimerSplashFinished) {
+  console.error('Nie udało się uruchomić ekranu powitalnego.');
+}
+await window.sessionTimerSplashFinished;
+
 if (!isStandalone && !hideInstallQuestion && (isIOS || isChromium)) {
   updateInstallAction();
   installDialog.showModal();

@@ -25,6 +25,105 @@
       content="black-translucent"
     />
     <meta name="apple-mobile-web-app-title" content="Session Timer" />
+    <style>
+      #splash-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        box-sizing: border-box;
+        display: grid;
+        grid-template-rows: 1fr auto;
+        justify-items: center;
+        overflow: hidden;
+        padding: max(1.5rem, env(safe-area-inset-top)) 1.5rem max(2.5rem, env(safe-area-inset-bottom));
+        background:
+          radial-gradient(ellipse at 50% 40%, rgb(56 54 130 / 25%), transparent 48%),
+          linear-gradient(160deg, #111b31 0%, #0b1222 65%, #111a30 100%);
+        color: #f8fafc;
+        font-family: Inter, system-ui, sans-serif;
+        text-align: center;
+      }
+      #splash-screen[hidden] { display: none; }
+      .splash-active body > :not(#splash-screen) { visibility: hidden; }
+      .splash-stage {
+        position: relative;
+        align-self: center;
+        display: grid;
+        place-items: center;
+        width: min(58vw, 14rem, 42vh);
+        aspect-ratio: 1;
+      }
+      .splash-stage::before,
+      .splash-stage::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+      .splash-stage::before {
+        border: 1px solid rgb(165 180 252 / 18%);
+        box-shadow: 0 0 4rem rgb(99 102 241 / 13%), inset 0 0 2rem rgb(99 102 241 / 8%);
+      }
+      .splash-stage::after {
+        inset: 6%;
+        border: 1px dashed rgb(165 180 252 / 16%);
+      }
+      .splash-logo {
+        position: relative;
+        width: 73%;
+        filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / 28%));
+      }
+      .splash-hand {
+        transform-origin: 16px 18px;
+        animation: splash-spin 3.2s cubic-bezier(0.18, 0.65, 0.25, 1) both;
+      }
+      .splash-hand-short { animation-name: splash-spin-short; }
+      .splash-brand { max-width: 22rem; }
+      .splash-brand::before {
+        content: "";
+        display: block;
+        width: 2rem;
+        height: 3px;
+        margin: 0 auto 1.25rem;
+        border-radius: 999px;
+        background: #818cf8;
+      }
+      .splash-title {
+        margin: 0;
+        font-size: clamp(1.625rem, 6vw, 2.125rem);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+      .splash-tagline {
+        margin: 0.625rem 0 0;
+        color: #cbd5e1;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+      }
+      @keyframes splash-spin {
+        from { transform: rotate(-1080deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes splash-spin-short {
+        from { transform: rotate(-720deg); }
+        to { transform: rotate(0deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .splash-hand { animation: none; }
+      }
+      @media (max-height: 480px) {
+        #splash-screen {
+          padding-top: max(0.75rem, env(safe-area-inset-top));
+          padding-bottom: max(1rem, env(safe-area-inset-bottom));
+        }
+        .splash-stage { width: min(42vw, 11rem, 42vh); }
+        .splash-brand::before { margin-bottom: 0.5rem; }
+        .splash-title { font-size: 1.375rem; }
+        .splash-tagline { margin-top: 0.25rem; font-size: 0.8125rem; }
+      }
+    </style>
     <script src="install-capture.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -52,6 +151,25 @@
   <body
     class="h-dvh overflow-hidden flex flex-col bg-slate-900 text-slate-100 font-sans p-3 gap-3"
   >
+    <div id="splash-screen" role="status" aria-label="Session Timer. Czas treningu pod pełną kontrolą!" hidden>
+      <div class="splash-stage" aria-hidden="true">
+        <svg class="splash-logo" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="16" fill="#1e293b" />
+          <circle cx="16" cy="18" r="9" stroke="#6366f1" stroke-width="2.2" />
+          <rect x="13.5" y="7" width="5" height="2" rx="1" fill="#6366f1" />
+          <rect x="15.2" y="5" width="1.6" height="3" rx="0.8" fill="#6366f1" />
+          <rect x="23" y="11" width="2.5" height="1.5" rx="0.75" fill="#6366f1" transform="rotate(-35 23 11)" />
+          <line class="splash-hand" x1="16" y1="18" x2="16" y2="12.5" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" />
+          <line class="splash-hand splash-hand-short" x1="16" y1="18" x2="20" y2="20" stroke="#f8fafc" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="16" cy="18" r="1.2" fill="#6366f1" />
+        </svg>
+      </div>
+      <div class="splash-brand">
+        <p class="splash-title">Session Timer</p>
+        <p class="splash-tagline">Czas treningu pod pełną kontrolą!</p>
+      </div>
+    </div>
+    <script src="splash_screen.js"></script>
     <!-- Settings overlay -->
     <div
       id="settings-overlay"
@@ -1954,6 +2072,11 @@
             >Obsługa</a
           >
           <a
+            href="#help-s6"
+            class="help-toc-link text-xs font-medium px-3 py-1 rounded-lg bg-slate-700 text-slate-300 hover:bg-indigo-600 hover:text-white transition-colors"
+            >Tagi</a
+          >
+          <a
             href="#help-s4"
             class="help-toc-link text-xs font-medium px-3 py-1 rounded-lg bg-slate-700 text-slate-300 hover:bg-indigo-600 hover:text-white transition-colors"
             >Sesja i eksport</a
@@ -1983,15 +2106,35 @@
               podczas trwania zajęć lub sesji treningowej.
             </p>
             <p class="mb-3">
-              Aplikacja działa offline – po pierwszym załadowaniu jest dostępna
-              bez połączenia z internetem. Można ją zainstalować na urządzeniu
-              mobilnym lub komputerze korzystając z opcji „Dodaj do ekranu
-              głównego" w przeglądarce.
+              Po pierwszym załadowaniu aplikacja zapisuje swoje zasoby do pracy
+              offline. Style i wykresy korzystają też z zasobów pobieranych
+              z internetu, więc ich dostępność offline zależy od pamięci
+              przeglądarki. Rozpoznawanie mowy również zależy od przeglądarki
+              i połączenia.
+            </p>
+            <p class="mb-3">
+              Czasy, historia, tagi i notatki są zapisywane lokalnie na tym
+              urządzeniu, bez synchronizacji między urządzeniami. Po ponownym
+              otwarciu zapisane czasy zostają przywrócone, ale liczniki nie
+              uruchamiają się automatycznie. Wyczyszczenie danych przeglądarki
+              może je usunąć — ważne sesje eksportuj do CSV.
+            </p>
+            <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">
+              Instalacja i motyw
+            </h3>
+            <p class="mb-3">
+              Na iPhonie otwórz stronę w Safari i wybierz
+              <strong class="text-slate-100">Udostępnij → Dodaj do ekranu początkowego</strong>.
+              W Chrome skorzystaj z propozycji instalacji albo menu przeglądarki.
+              Dostępność instalacji zależy od urządzenia i przeglądarki.
             </p>
             <p>
-              Dane sesji (czasy liczników, historia segmentów) są przechowywane
-              lokalnie w przeglądarce. Zamknięcie karty nie powoduje utraty
-              postępu – po ponownym otwarciu aplikacji czasy są zachowane.
+              Po około czterosekundowym ekranie powitalnym może pojawić się
+              propozycja instalacji, a potem pytanie o motyw PZPN. „Nie teraz”
+              odkłada propozycję instalacji do następnego uruchomienia. Każde
+              z pytań można wyłączyć osobno. Odpowiedź na pytanie o edukatora
+              wybiera motyw PZPN lub ciemny; motyw zmienisz również później
+              w ustawieniach.
             </p>
           </section>
 
@@ -2003,8 +2146,9 @@
               Liczniki
             </h2>
             <p class="mb-4">
-              Aplikacja mierzy czas w sześciu kategoriach. Tylko jeden licznik
-              może być aktywny w danym momencie.
+              Aplikacja mierzy czas w sześciu kategoriach. Jednocześnie działa
+              jeden licznik główny; opcjonalny coaching w trakcie może działać
+              równolegle z powiązanym licznikiem.
             </p>
             <ul class="space-y-4">
               <li class="flex gap-3">
@@ -2110,8 +2254,9 @@
                 <span class="text-indigo-400 font-semibold"
                   >Reset licznika</span
                 >
-                — przycisk „↺" przy liczniku zeruje wybrany czas po
-                potwierdzeniu. Pozostałe liczniki nie są zmieniane.
+                — przycisk „↺” zeruje wybrany licznik i usuwa jego odcinki
+                z historii po potwierdzeniu. Zeruje też powiązany licznik
+                coachingu w trakcie i usuwa jego powiązane odcinki.
               </li>
               <li>
                 <span class="text-indigo-400 font-semibold">Ręczna edycja</span>
@@ -2119,19 +2264,84 @@
                 <code class="text-slate-100 bg-slate-700 px-1 rounded"
                   >MM:SS</code
                 >) można kliknąć i wpisać wartość bezpośrednio. Zatwierdź
-                klawiszem Enter lub klikając poza polem.
+                klawiszem Enter lub klikając poza polem. Ręczna zmiana wartości
+                licznika nie tworzy ani nie przelicza odcinków historii, na
+                których opierają się statystyki i eksport.
               </li>
               <li>
                 <span class="text-indigo-400 font-semibold">Łączny czas</span> —
-                na dole ekranu liczników wyświetlany jest zsumowany czas
-                wszystkich pięciu kategorii w czasie rzeczywistym.
+                suma sześciu liczników głównych, także tych ukrytych. Coaching
+                w trakcie jest częścią czasu licznika głównego i nie jest
+                dodawany ponownie.
               </li>
               <li>
-                <span class="text-indigo-400 font-semibold">Reset sesji</span> —
-                przycisk w nagłówku (ikona flagi) zeruje wszystkie liczniki i
-                historię bieżącej sesji.
+                <span class="text-indigo-400 font-semibold">Coaching w trakcie</span>
+                — w ustawieniach włącz dodatkowy licznik przy czasie aktywnym,
+                motoryce lub technice. Uruchom licznik główny, a następnie
+                przycisk z dymkiem. Możesz osobno zatrzymać coaching;
+                wstrzymanie licznika głównego zatrzymuje go automatycznie.
+                Po wznowieniu licznika głównego uruchom coaching ponownie,
+                jeśli ma być dalej mierzony.
+              </li>
+              <li>
+                <span class="text-indigo-400 font-semibold">Widoczność</span> —
+                w ustawieniach wybierz widoczne liczniki oraz dodatkowy coaching
+                dla każdego z trzech obsługiwanych liczników. Ukrycie licznika
+                nie zatrzymuje pomiaru ani nie usuwa danych.
+              </li>
+              <li>
+                <span class="text-indigo-400 font-semibold">Ekran</span> —
+                wskaźnik na dole pokazuje stan blokady wygaszania. Jeśli prosi
+                o dotknięcie ekranu, naciśnij go; dostępność funkcji zależy od
+                urządzenia i przeglądarki.
               </li>
             </ul>
+          </section>
+
+          <!-- ── Tagi ── -->
+          <section id="help-s6" class="mb-8">
+            <h2
+              class="text-base font-bold text-slate-100 mb-3 pb-2 border-b border-slate-700"
+            >
+              Tagi
+            </h2>
+            <p class="mb-3">
+              Tagi oznaczają początki etapów treningu, np. „Rozgrzewka”,
+              „Gra” lub „Zakończenie”. Nie są licznikami i nie zatrzymują
+              pomiaru. Pozwalają później analizować wybrane fragmenty sesji.
+            </p>
+            <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">Dodawanie i edycja</h3>
+            <ol class="space-y-2 list-decimal list-inside text-slate-400">
+              <li>Na ekranie liczników wybierz <span class="text-slate-200 font-medium">Tag</span>.</li>
+              <li>Wpisz nazwę etapu i wybierz <span class="text-slate-200 font-medium">Dodaj</span>. Tag otrzyma aktualny łączny czas liczników głównych.</li>
+              <li>Na liście możesz zmienić nazwę lub czas tagu w formacie <span class="text-slate-200">mm:ss</span>, a także usunąć tag przyciskiem kosza. Lista układa się według czasu treningu.</li>
+            </ol>
+            <p class="mt-3">
+              Tag „Start treningu” powstaje automatycznie dla każdej sesji.
+              Możesz zmienić jego nazwę, ale nie możesz go usunąć ani zmienić
+              jego czasu <span class="text-slate-200">00:00</span>.
+            </p>
+            <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">Tagi w statystykach</h3>
+            <p class="mb-3">
+              Każdy tag wyznacza okres od swojego początku do następnego tagu;
+              ostatni obejmuje dalszą część sesji. W statystykach wybierz
+              interesujące Cię tagi, aby analizować ich okresy. Na przykład tag
+              „Rozgrzewka” o 00:00 i „Gra” o 10:00 pozwalają wybrać okres
+              rozgrzewki do początku gry. „Zaznacz wszystkie” przywraca wybór
+              wszystkich tagów.
+            </p>
+            <p class="mb-3">
+              Filtr tagów uwzględnia wyłącznie odcinki liczników w całości
+              mieszczące się w wybranym okresie. Odcinek przekraczający granicę
+              tagu jest pomijany — również wtedy, gdy zaznaczone są oba sąsiednie
+              tagi. Aby uniknąć pominięcia, wstrzymaj licznik, dodaj tag
+              nowego etapu, a następnie uruchom licznik ponownie, tworząc
+              osobne odcinki.
+            </p>
+            <p>
+              Tagi są zapisywane lokalnie i dołączane do eksportu CSV. Reset
+              sesji usuwa dotychczasowe tagi i tworzy nowy tag początku.
+            </p>
           </section>
 
           <!-- ── Section 4: Sesja i eksport ── -->
@@ -2143,25 +2353,50 @@
             </h2>
             <p class="mb-3">
               W panelu ustawień (ikona koła zębatego w lewym górnym rogu) możesz
-              wprowadzić datę i godzinę sesji. Są one uzupełniane automatycznie
-              przy pierwszym uruchomieniu i aktualizują się przy każdym resecie
-              sesji.
+              zmienić datę i godzinę sesji oraz wybrać widoczne liczniki.
+              Data i godzina są początkowo ustawiane na bieżące, przechowywane
+              w sesji karty i używane w nazwie eksportowanego pliku.
             </p>
             <p class="mb-3">
-              Przycisk
-              <span class="text-indigo-400 font-semibold">Zapisz</span> (ikona
-              dyskietki w nagłówku) otwiera okno eksportu. Możesz nadać plikowi
-              własną nazwę lub użyć wygenerowanej automatycznie.
+              <strong class="text-slate-100">Nowa sesja (reset)</strong>
+              w ustawieniach po potwierdzeniu zeruje wszystkie liczniki oraz
+              usuwa historię, tagi i notatki. W oknie potwierdzenia wybierasz
+              liczniki widoczne w nowej sesji. Przed resetem wyeksportuj dane,
+              jeśli chcesz je zachować.
             </p>
-            <p class="mb-3">Plik CSV zawiera:</p>
-            <ul class="space-y-1 list-disc list-inside text-slate-400">
-              <li>Datę i godzinę sesji</li>
-              <li>Podsumowanie czasu każdej kategorii</li>
+            <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">Notatki i historia</h3>
+            <ul class="space-y-3 text-slate-400">
               <li>
-                Szczegółową historię segmentów: kategoria, czas startu, czas
-                końca, czas trwania
+                <span class="text-slate-200 font-medium">Notatka (beta)</span>
+                — wpisz tekst lub użyj mikrofonu do dyktowania po polsku.
+                Dyktowanie wymaga obsługiwanej przeglądarki i zgody na mikrofon.
+                W statystykach otworzysz zapisane notatki, nadasz im ocenę
+                pozytywną lub negatywną i przefiltrujesz je według oceny.
+              </li>
+              <li>
+                <span class="text-slate-200 font-medium">Historia</span> —
+                pokazuje zapisane odcinki. Rozwiń czas aktywny, motorykę lub
+                technikę, aby zobaczyć podział na fragmenty z coachingiem i bez
+                niego. Odcinek coachingu i tłumaczenia instrukcji możesz
+                przeklasyfikować między tymi kategoriami w historii; nie zmienia
+                to wartości na licznikach.
               </li>
             </ul>
+            <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">Eksport i import CSV</h3>
+            <p class="mb-3">
+              W ustawieniach wybierz <strong class="text-slate-100">Pobierz dane (CSV)</strong>
+              i opcjonalnie dodaj własną część nazwy pliku. CSV zawiera zapisane
+              odcinki z czasem rozpoczęcia i trwania, tagi, notatki, oceny
+              oraz powiązania coachingu. Aby uwzględnić bieżący odcinek,
+              najpierw zatrzymaj licznik.
+            </p>
+            <p>
+              W pustym widoku statystyk wybierz <strong class="text-slate-100">Importuj CSV</strong>.
+              Import zastępuje bieżącą historię i czasy liczników, dlatego
+              wcześniej zapisz potrzebne dane. Import obsługuje również starszy
+              format z czasami w sekundach, rozpoznawany orientacyjnie na
+              podstawie długości odcinków.
+            </p>
           </section>
 
           <!-- ── Section 5: Statystyki ── -->
@@ -2174,8 +2409,18 @@
             <p class="mb-3">
               Przełącz się na ekran
               <span class="text-indigo-400 font-semibold">Statystyki</span>
-              (dolny pasek nawigacyjny), aby zobaczyć szczegółową analizę
+              (przycisk wykresu w prawym górnym rogu), aby zobaczyć analizę
               bieżącej lub zaimportowanej sesji.
+            </p>
+            <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">Filtry</h3>
+            <p class="mb-3 text-slate-400">
+              Wybierz tagi, aby analizować odcinki w okresach od wybranego tagu
+              do następnego. Uwzględniane są odcinki w całości mieszczące się
+              w wybranym okresie tagu; odcinki przekraczające jego granicę są
+              pomijane. Zakres treningu ustawisz suwakami lub dotykając
+              wyświetlonego zakresu i wpisując czasy; odcinki na granicach tego
+              zakresu są przycinane. „Cały okres” resetuje zakres, a „Zaznacz
+              wszystkie” wybiera wszystkie tagi.
             </p>
 
             <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">
@@ -2217,15 +2462,16 @@
               </li>
               <li>
                 <span class="text-slate-200 font-medium">Zmiany kategorii</span>
-                — liczba przełączeń między licznikami; odzwierciedla dynamikę
-                treningu.
+                — liczba zmian rodzaju kolejnych odcinków w obrębie wybranych
+                okresów tagów, z uwzględnieniem coachingu w trakcie.
               </li>
               <li>
                 <span class="text-slate-200 font-medium"
                   >Czas do 1. coachingu</span
                 >
-                — jak szybko po starcie treningu trener wykonał pierwszą korektę
-                coachingową.
+                — czas od początku analizowanych odcinków do pierwszego
+                odcinka głównego licznika Coaching; nie dotyczy dodatkowego
+                coachingu w trakcie.
               </li>
             </ul>
 
@@ -2254,9 +2500,8 @@
             </h3>
             <ul class="space-y-2 text-slate-400">
               <li>
-                <span class="text-slate-200 font-medium">Oś czasu</span> —
-                pokazuje kolejność i długość odcinków każdej kategorii na tle
-                całej sesji.
+                <span class="text-slate-200 font-medium">Przebieg treningu</span>
+                — pokazuje narastający czas poszczególnych kategorii w czasie.
               </li>
               <li>
                 <span class="text-slate-200 font-medium">Radar</span> —
@@ -2278,17 +2523,6 @@
               </li>
             </ul>
 
-            <h3 class="text-sm font-semibold text-slate-200 mt-5 mb-2">
-              Import CSV
-            </h3>
-            <p class="text-slate-400">
-              Przycisk
-              <span class="text-indigo-400 font-semibold">Importuj CSV</span>
-              (ikona strzałki w górę) pozwala wczytać plik sesji zapisany
-              wcześniej. Dane bieżącej sesji są zastępowane danymi z pliku.
-              Aplikacja automatycznie wykrywa, czy plik zawiera czasy w
-              sekundach (stary format) czy milisekundach (nowy format).
-            </p>
           </section>
         </div>
       </div>

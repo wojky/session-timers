@@ -1,5 +1,9 @@
 Session timers
 
+Przy każdym uruchomieniu aplikacja pokazuje przez około cztery sekundy ekran
+powitalny. Przy włączonej systemowej opcji ograniczenia ruchu logo pozostaje
+nieruchome. Dopiero po ekranie powitalnym pojawiają się pytania startowe.
+
 Przy uruchomieniu aplikacja pyta, czy użytkownik jest edukatorem PZPN, i na
 podstawie odpowiedzi wybiera motyw. Opcja „Nie pytaj mnie więcej” zapisuje
 decyzję o pomijaniu pytania w przeglądarce. Motyw nadal można zmieniać

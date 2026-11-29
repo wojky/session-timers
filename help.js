@@ -11,12 +11,11 @@ const _helpToc         = document.getElementById('help-toc');
 function _updateActiveTocLink() {
   if (!_helpBody || !_helpToc) return;
   const sections = _helpBody.querySelectorAll('section[id]');
-  const scrollTop = _helpBody.scrollTop;
-  const containerHeight = _helpBody.clientHeight;
+  const activationLine = _helpBody.getBoundingClientRect().top + _helpBody.clientHeight * 0.35;
 
   let activeId = sections[0]?.id;
   for (const section of sections) {
-    if (section.offsetTop <= scrollTop + containerHeight * 0.35) {
+    if (section.getBoundingClientRect().top <= activationLine) {
       activeId = section.id;
     }
   }

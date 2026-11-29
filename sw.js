@@ -1,4 +1,4 @@
-const CACHE = 'session-timer-v123';
+const CACHE = 'session-timer-v127';
 const ASSETS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ASSETS = [
   './settings.js',
   './help.js',
   './install-capture.js',
+  './splash_screen.js',
   './start.js',
   './theme.js',
   './main_theme.css',
