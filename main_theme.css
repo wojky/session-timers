@@ -49,6 +49,7 @@
   outline-offset: 3px;
 }
 
+#install-dialog::backdrop,
 #start-dialog::backdrop,
 #time-range-dialog::backdrop,
 #notes-dialog::backdrop,

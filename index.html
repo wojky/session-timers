@@ -15,6 +15,7 @@
     />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
     <link rel="manifest" href="manifest.json" />
     <meta name="theme-color" content="#0f172a" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -24,6 +25,7 @@
       content="black-translucent"
     />
     <meta name="apple-mobile-web-app-title" content="Session Timer" />
+    <script src="install-capture.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
@@ -1743,6 +1745,41 @@
           <div style="height: 140px; position: relative">
             <canvas id="dialog-scatter-chart"></canvas>
           </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="install-dialog"
+      aria-labelledby="install-dialog-title"
+      aria-describedby="install-dialog-description"
+      class="bg-slate-800 border border-slate-700 rounded-2xl p-0 shadow-2xl w-full max-w-sm"
+    >
+      <div class="px-5 py-5">
+        <h2 id="install-dialog-title" class="text-lg font-semibold text-slate-100">
+          Session Timer zawsze pod ręką
+        </h2>
+        <p id="install-dialog-description" class="mt-2 text-sm text-slate-300">
+          Dodaj aplikację do ekranu początkowego lub pulpitu i wracaj do liczników
+          jednym kliknięciem — bez szukania strony w zakładkach.
+        </p>
+        <p class="mt-3 text-xs text-slate-400">
+          PWA to strona działająca jak aplikacja: uruchamiasz ją z własnej ikony,
+          w osobnym oknie, bez pobierania ze sklepu.
+        </p>
+        <div id="install-instructions" class="mt-4 rounded-xl bg-slate-700 p-3 text-sm text-slate-300"></div>
+        <p id="install-error" class="hidden mt-3 text-sm text-red-500" role="alert"></p>
+        <label class="mt-4 flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+          <input id="install-skip-question" type="checkbox" class="accent-indigo-600" />
+          Nie pokazuj ponownie
+        </label>
+        <div class="mt-5 flex gap-2">
+          <button id="install-later" type="button" class="flex-1 rounded-xl border border-slate-600 bg-slate-700 px-4 py-2 text-sm font-medium text-slate-300">
+            Nie teraz
+          </button>
+          <button id="install-action" type="button" class="flex-1 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
+            Rozumiem
+          </button>
         </div>
       </div>
     </dialog>

@@ -1,4 +1,4 @@
-const CACHE = 'session-timer-v115';
+const CACHE = 'session-timer-v123';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './stats.js',
   './settings.js',
   './help.js',
+  './install-capture.js',
   './start.js',
   './theme.js',
   './main_theme.css',
@@ -18,6 +19,9 @@ const ASSETS = [
   './style.css',
   './manifest.json',
   './favicon.svg',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
 ];
 
 self.addEventListener('install', (e) => {
