@@ -1,4 +1,4 @@
-const CACHE = 'session-timer-v100';
+const CACHE = 'session-timer-v115';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,11 @@ const ASSETS = [
   './stats.js',
   './settings.js',
   './help.js',
+  './start.js',
+  './theme.js',
+  './main_theme.css',
+  './pzpn_theme.css',
+  './logo_st_pzpn.png',
   './style.css',
   './manifest.json',
   './favicon.svg',

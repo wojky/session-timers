@@ -1,10 +1,5 @@
-.timer-card.active {
-  box-shadow: 0 0 0 3px #6366f1;
-}
-.timer-display:focus {
-  outline: 2px solid #6366f1;
-  outline-offset: 2px;
-}
+@import url("./main_theme.css");
+
 .timer-card {
   min-height: 0;
 }
@@ -29,10 +24,6 @@
 .stats-time-range-track {
   left: 0.5rem;
   right: 0.5rem;
-  background: #334155;
-}
-.stats-time-range-selection {
-  background: #818cf8;
 }
 .stats-time-range-input {
   appearance: none;
@@ -60,8 +51,6 @@
 }
 .stats-time-range-input::-webkit-slider-thumb {
   appearance: none;
-  background: #c7d2fe;
-  border: 2px solid #6366f1;
   border-radius: 50%;
   cursor: grab;
   height: 1rem;
@@ -70,19 +59,11 @@
   width: 1rem;
 }
 .stats-time-range-input::-moz-range-thumb {
-  background: #c7d2fe;
-  border: 2px solid #6366f1;
   border-radius: 50%;
   cursor: grab;
   height: 1rem;
   pointer-events: auto;
   width: 1rem;
-}
-.stats-time-range-input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 3px rgb(99 102 241 / 35%);
-}
-.stats-time-range-input:focus-visible::-moz-range-thumb {
-  box-shadow: 0 0 0 3px rgb(99 102 241 / 35%);
 }
 .stats-time-range-input:disabled::-webkit-slider-thumb,
 .stats-time-range-input:disabled::-moz-range-thumb {
@@ -91,8 +72,14 @@
 }
 
 /* Visibility toggle switch */
-.timer-visibility-toggle:not(:checked) ~ .visibility-switch {
-  background-color: #475569; /* slate-600 */
+.additional-timer-setting {
+  border-left: 2px solid var(--theme-switch-off);
+  margin-left: 0.75rem;
+  padding-left: 0.75rem;
+}
+.visibility-switch {
+  flex: 0 0 2.25rem;
+  margin-left: 0.75rem;
 }
 .timer-visibility-toggle:not(:checked) ~ .visibility-switch .switch-dot {
   transform: translateX(0);
@@ -101,7 +88,16 @@
   transform: translateX(16px);
 }
 
+.coaching-during-status {
+  border: 1px solid rgb(245 158 11 / 35%);
+  border-radius: 0.375rem;
+  background-color: rgb(245 158 11 / 12%);
+  padding: 0 0.375rem;
+  white-space: nowrap;
+}
+
 /* Dialogs: notes, record, export, category */
+#start-dialog,
 #notes-dialog,
 #record-dialog,
 #tag-dialog,
@@ -111,6 +107,10 @@
   padding: 0;
   max-height: 90dvh;
   overflow-y: auto;
+}
+#start-dialog {
+  box-sizing: border-box;
+  width: calc(100% - 1.5rem);
 }
 
 /* History dialog — explicit mobile-safe sizing */
@@ -137,18 +137,6 @@
 #time-range-dialog * {
   min-width: 0;
 }
-#time-range-dialog::backdrop,
-#notes-dialog::backdrop,
-#record-dialog::backdrop,
-#tag-dialog::backdrop,
-#export-dialog::backdrop,
-#category-dialog::backdrop,
-#history-dialog::backdrop,
-#help-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-}
-
 #history-dialog[open] {
   display: flex;
   flex-direction: column;
@@ -181,24 +169,6 @@
 }
 #help-dialog-body {
   scroll-behavior: smooth;
-}
-
-/* Record mic pulse */
-#record-btn-mic.recording {
-  background-color: #ef4444;
-  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
-  animation: mic-pulse 1.2s ease-out infinite;
-}
-@keyframes mic-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.6);
-  }
-  70% {
-    box-shadow: 0 0 0 12px rgba(239, 68, 68, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
-  }
 }
 
 /* Settings gear animation */

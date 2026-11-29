@@ -41,6 +41,11 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link
+      id="theme-stylesheet"
+      rel="stylesheet"
+      href="pzpn_theme.css"
+    />
   </head>
   <body
     class="h-dvh overflow-hidden flex flex-col bg-slate-900 text-slate-100 font-sans p-3 gap-3"
@@ -91,8 +96,8 @@
           >
             Informacje o treningu
           </p>
-          <div class="flex flex-col gap-3">
-            <div class="flex flex-col gap-1">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="flex min-w-0 flex-col gap-1">
               <label
                 for="session-date"
                 class="text-xs text-slate-300 font-medium"
@@ -101,10 +106,10 @@
               <input
                 id="session-date"
                 type="date"
-                class="bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                class="w-full min-w-0 bg-slate-700 border border-slate-600 rounded-lg px-2 py-2 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
             </div>
-            <div class="flex flex-col gap-1">
+            <div class="flex min-w-0 flex-col gap-1">
               <label
                 for="session-time"
                 class="text-xs text-slate-300 font-medium"
@@ -113,10 +118,78 @@
               <input
                 id="session-time"
                 type="time"
-                class="bg-slate-700 border border-slate-600 rounded-lg px-3 py-2 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                class="w-full min-w-0 bg-slate-700 border border-slate-600 rounded-lg px-2 py-2 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
             </div>
           </div>
+        </div>
+
+        <hr class="border-slate-700" />
+
+        <div>
+          <p
+            class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3"
+          >
+            Wygląd
+          </p>
+          <div
+            class="flex items-center justify-between rounded-lg border border-slate-600 bg-slate-700 px-3 py-2"
+          >
+            <span class="text-sm text-slate-300">Motyw</span>
+            <div class="flex items-center gap-2">
+              <span
+                id="theme-name"
+                class="text-xs font-medium text-slate-400"
+                aria-live="polite"
+              ></span>
+              <button
+                id="btn-change-theme"
+                type="button"
+                class="rounded-lg p-1.5 text-slate-400 transition-colors hover:text-indigo-400"
+                aria-label="Zmień motyw"
+                title="Zmień motyw"
+              >
+                <svg
+                  class="w-4 h-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 1.8-4.2 1.5 1.5 0 0 1 1.1-2.5H18a3 3 0 0 0 3-3c0-4.6-4-8.3-9-8.3Z" />
+                  <circle cx="7.5" cy="11" r="1" fill="currentColor" />
+                  <circle cx="10" cy="7.5" r="1" fill="currentColor" />
+                  <circle cx="15" cy="8" r="1" fill="currentColor" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <button
+            id="btn-help"
+            type="button"
+            class="mt-2 flex w-full items-center gap-2 rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-sm text-slate-300 transition-colors hover:border-indigo-500 hover:text-indigo-400"
+            aria-label="Pomoc"
+            title="Pomoc"
+          >
+            <svg
+              class="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <circle cx="12" cy="17" r=".5" fill="currentColor" />
+            </svg>
+            Pomoc
+          </button>
         </div>
 
         <hr class="border-slate-700" />
@@ -130,6 +203,8 @@
           </p>
           <p class="text-xs text-slate-500 mb-3">
             Wybierz, które liczniki mają być widoczne podczas treningu.
+            Dodatkowy licznik coachingu można uruchomić podczas pomiaru
+            powiązanego czasu.
           </p>
           <div class="grid grid-cols-2 gap-2 mb-4">
             <button
@@ -169,10 +244,11 @@
                 ></div>
               </div>
             </label>
-            <label
-              class="flex items-center justify-between cursor-pointer py-1"
-            >
-              <span class="text-sm text-slate-300 pl-3">Coaching podczas czasu aktywnego</span>
+            <label class="additional-timer-setting flex items-center justify-between cursor-pointer py-1">
+              <span class="text-sm text-slate-300">
+                <span class="block text-xs text-slate-500">Dodatkowy licznik</span>
+                Coaching podczas czasu aktywnego
+              </span>
               <input
                 type="checkbox"
                 class="timer-visibility-toggle sr-only"
@@ -265,8 +341,11 @@
                 ></div>
               </div>
             </label>
-            <label class="flex items-center justify-between cursor-pointer py-1">
-              <span class="text-sm text-slate-300 pl-3">Coaching podczas motoryki</span>
+            <label class="additional-timer-setting flex items-center justify-between cursor-pointer py-1">
+              <span class="text-sm text-slate-300">
+                <span class="block text-xs text-slate-500">Dodatkowy licznik</span>
+                Coaching podczas motoryki
+              </span>
               <input type="checkbox" class="timer-visibility-toggle sr-only" data-target-timer="coachingDuringMotor" checked />
               <div class="visibility-switch w-9 h-5 bg-indigo-600 rounded-full relative transition-colors" aria-hidden="true">
                 <div class="switch-dot absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"></div>
@@ -291,8 +370,11 @@
                 ></div>
               </div>
             </label>
-            <label class="flex items-center justify-between cursor-pointer py-1">
-              <span class="text-sm text-slate-300 pl-3">Coaching podczas techniki</span>
+            <label class="additional-timer-setting flex items-center justify-between cursor-pointer py-1">
+              <span class="text-sm text-slate-300">
+                <span class="block text-xs text-slate-500">Dodatkowy licznik</span>
+                Coaching podczas techniki
+              </span>
               <input type="checkbox" class="timer-visibility-toggle sr-only" data-target-timer="coachingDuringTechnique" checked />
               <div class="visibility-switch w-9 h-5 bg-indigo-600 rounded-full relative transition-colors" aria-hidden="true">
                 <div class="switch-dot absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform"></div>
@@ -377,41 +459,20 @@
             />
           </svg>
         </button>
-        <div>
-          <h1 class="text-lg font-bold text-slate-100 leading-tight">
-            Session Timer
-          </h1>
-          <button
-            id="wakelock-status"
-            type="button"
-            class="text-[9px] font-medium px-1.5 py-0.5 rounded-full border bg-slate-700/60 text-slate-500 border-slate-600/50"
-            title="Dotknij, aby zablokować ekran"
-          >ekran: sprawdzam…</button>
-        </div>
+        <h1 class="flex items-center gap-2 text-lg font-bold text-slate-100 leading-tight">
+          <span>Session Timer</span>
+          <span id="theme-partner" class="hidden flex items-center gap-2 ml-1" hidden>
+            <span class="text-slate-400 font-normal" aria-hidden="true">×</span>
+            <img
+              id="theme-partner-logo"
+              class="h-7 w-auto max-w-[5rem] rounded bg-white p-0.5 object-contain"
+              alt="Szkoła Trenerów PZPN"
+            />
+          </span>
+        </h1>
       </div>
       <!-- Right: view toggle -->
       <div class="flex items-center gap-2">
-        <!-- Help button -->
-        <button
-          id="btn-help"
-          class="p-2 rounded-xl border border-slate-700 bg-slate-800 text-slate-500 hover:text-indigo-400 hover:border-indigo-500 transition-colors"
-          aria-label="Pomoc"
-          title="Pomoc"
-        >
-          <svg
-            class="w-4 h-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-            <circle cx="12" cy="17" r=".5" fill="currentColor" />
-          </svg>
-        </button>
         <!-- View toggle -->
         <div
           class="flex items-center gap-1 bg-slate-800 rounded-xl p-1 border border-slate-700"
@@ -557,7 +618,7 @@
             >
             <div
               data-timer-visibility-id="coachingDuring"
-              class="flex items-center gap-1 ml-1"
+              class="coaching-during-status flex items-center gap-1 ml-1"
             >
               <span class="text-[10px] text-amber-300">Coaching w trakcie</span>
               <span
@@ -697,6 +758,7 @@
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
           </button>
+          <span class="w-12 flex-shrink-0" aria-hidden="true"></span>
           <button
             class="timer-reset ml-2 p-2.5 rounded-xl border border-slate-600 text-slate-400 hover:text-red-400 hover:border-red-500 transition-colors flex-shrink-0"
             aria-label="Resetuj"
@@ -761,6 +823,7 @@
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
           </button>
+          <span class="w-12 flex-shrink-0" aria-hidden="true"></span>
           <button
             class="timer-reset ml-2 p-2.5 rounded-xl border border-slate-600 text-slate-400 hover:text-red-400 hover:border-red-500 transition-colors flex-shrink-0"
             aria-label="Resetuj"
@@ -825,6 +888,7 @@
               <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
             </svg>
           </button>
+          <span class="w-12 flex-shrink-0" aria-hidden="true"></span>
           <button
             class="timer-reset ml-2 p-2.5 rounded-xl border border-slate-600 text-slate-400 hover:text-red-400 hover:border-red-500 transition-colors flex-shrink-0"
             aria-label="Resetuj"
@@ -854,8 +918,8 @@
               class="text-xs font-semibold uppercase tracking-wider text-slate-400"
               >Motoryka</span
             >
-            <div data-timer-visibility-id="coachingDuringMotor" class="flex items-center gap-1 ml-1">
-              <span class="text-[10px] text-amber-300">Coaching</span>
+            <div data-timer-visibility-id="coachingDuringMotor" class="coaching-during-status flex items-center gap-1 ml-1">
+              <span class="text-[10px] text-amber-300">Coaching w trakcie</span>
               <span data-coaching-during-display="coachingDuringMotor" class="text-[10px] font-mono tabular-nums text-slate-400" aria-live="off">00:00</span>
             </div>
           </div>
@@ -939,8 +1003,8 @@
               class="text-xs font-semibold uppercase tracking-wider text-slate-400"
               >Technika</span
             >
-            <div data-timer-visibility-id="coachingDuringTechnique" class="flex items-center gap-1 ml-1">
-              <span class="text-[10px] text-amber-300">Coaching</span>
+            <div data-timer-visibility-id="coachingDuringTechnique" class="coaching-during-status flex items-center gap-1 ml-1">
+              <span class="text-[10px] text-amber-300">Coaching w trakcie</span>
               <span data-coaching-during-display="coachingDuringTechnique" class="text-[10px] font-mono tabular-nums text-slate-400" aria-live="off">00:00</span>
             </div>
           </div>
@@ -1011,7 +1075,15 @@
 
       <!-- Total time bar -->
       <div class="flex-shrink-0 flex items-center justify-between px-3 py-1">
-        <span class="text-xs text-slate-500">Łączny czas</span>
+        <div class="flex items-center gap-3">
+          <button
+            id="wakelock-status"
+            type="button"
+            class="text-[9px] font-medium px-1.5 py-0.5 rounded-full border bg-slate-700/60 text-slate-500 border-slate-600/50"
+            title="Dotknij, aby zablokować ekran"
+          >ekran: sprawdzam…</button>
+          <span class="text-xs text-slate-500">Łączny czas</span>
+        </div>
         <span
           id="total-time-display"
           class="text-sm font-medium tracking-widest text-slate-500"
@@ -1671,6 +1743,34 @@
           <div style="height: 140px; position: relative">
             <canvas id="dialog-scatter-chart"></canvas>
           </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="start-dialog"
+      aria-labelledby="start-dialog-title"
+      aria-describedby="start-dialog-description"
+      class="bg-slate-800 border border-slate-700 rounded-2xl p-0 shadow-2xl w-full max-w-sm"
+    >
+      <div class="px-5 py-5">
+        <h2 id="start-dialog-title" class="text-lg font-semibold text-slate-100">
+          Czy jesteś edukatorem PZPN?
+        </h2>
+        <p id="start-dialog-description" class="mt-2 text-sm text-slate-300">
+          Dobierzemy motyw aplikacji. Możesz go później zmienić w ustawieniach.
+        </p>
+        <label class="mt-4 flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+          <input id="start-skip-question" type="checkbox" class="accent-indigo-600" />
+          Nie pytaj mnie więcej
+        </label>
+        <div class="mt-5 flex gap-2">
+          <button type="button" data-start-theme="dark" class="flex-1 rounded-xl border border-slate-600 bg-slate-700 px-4 py-2 text-sm font-medium text-slate-300">
+            Nie
+          </button>
+          <button type="button" data-start-theme="pzpn" class="flex-1 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
+            Tak
+          </button>
         </div>
       </div>
     </dialog>
@@ -2464,5 +2564,6 @@
     <script type="module" src="app.js"></script>
     <script type="module" src="settings.js"></script>
     <script type="module" src="help.js"></script>
+    <script type="module" src="start.js"></script>
   </body>
 </html>
