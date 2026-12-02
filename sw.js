@@ -1,4 +1,4 @@
-const CACHE = 'session-timer-v127';
+const CACHE = 'session-timer-v128';
 const ASSETS = [
   './',
   './index.html',

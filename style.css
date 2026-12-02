@@ -161,6 +161,13 @@
 }
 
 /* Visibility toggle switch */
+.timer-visibility-settings label {
+  position: relative;
+}
+.timer-visibility-toggle {
+  top: 50%;
+  right: 1rem;
+}
 .additional-timer-setting {
   border-left: 2px solid var(--theme-switch-off);
   margin-left: 0.75rem;
